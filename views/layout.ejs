@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Favicon (optionnel) -->
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+</head>
+
+<body>
+
+<!-- -----------------------------------------------------------
+     NAVBAR PREMIUM — P4C SOCIAL RESEARCH (THÈME VERT)
+------------------------------------------------------------ -->
+<header class="navbar">
+  <div class="logo">
+    <a href="/" style="text-decoration:none; color:var(--green-dark); font-weight:700;">
+      P4C – Social Research
+    </a>
+  </div>
+
+  <nav class="nav-links">
+    <a href="/">Accueil</a>
+    <a href="/about">À propos</a>
+    <a href="/programmes">Programmes</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+
+<!-- -----------------------------------------------------------
+     CONTENU DES PAGES (injecté par EJS)
+------------------------------------------------------------ -->
+<main class="page-content">
+  <%- body %>
+</main>
+
+
+</body>
+</html>

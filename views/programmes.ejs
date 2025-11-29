@@ -1,0 +1,245 @@
+<% layout('layout') %>
+
+<!-- ==========================================================
+     CSS PROGRAMMES — THÈME BLEU NATIONS UNIES
+============================================================== -->
+<style>
+
+/* -----------------------------------------------------------
+   PALETTE ONU / MULTILATÉRALE
+----------------------------------------------------------- */
+:root {
+  --onu-blue: #0057a8;
+  --onu-blue-light: #0b78d1;
+  --onu-blue-dark: #003d73;
+
+  --white-glass: rgba(255,255,255,0.82);
+  --white-border: rgba(255,255,255,0.55);
+
+  --text-dark: #1f1f1f;
+  --radius: 24px;
+  --shadow: 0 14px 32px rgba(0,0,0,0.12);
+}
+
+/* -----------------------------------------------------------
+   HEADER BLEU ONU
+----------------------------------------------------------- */
+.page-header-programmes {
+  background: linear-gradient(135deg, var(--onu-blue), var(--onu-blue-dark));
+  color: white;
+  padding: 70px 8%;
+  text-align: center;
+  margin-bottom: 50px;
+  box-shadow: var(--shadow);
+}
+
+.page-header-programmes h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.page-header-programmes p {
+  font-size: 1.15rem;
+  opacity: 0.92;
+  max-width: 820px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+/* -----------------------------------------------------------
+   PROGRAMME BLOCK — GLASS BLEU
+----------------------------------------------------------- */
+.programmes-container {
+  padding: 40px 8%;
+}
+
+.programme-block-pro {
+  display: flex;
+  gap: 28px;
+  padding: 36px;
+  background: var(--white-glass);
+  border: 1px solid var(--white-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  margin-bottom: 48px;
+  transition: 0.3s ease;
+}
+
+.programme-block-pro:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0,0,0,0.15);
+}
+
+/* ICÔNE BLEU ONU */
+.programme-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--onu-blue), var(--onu-blue-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 12px 36px rgba(0,87,168,0.25);
+}
+
+/* -----------------------------------------------------------
+   TEXTES ET TITRES
+----------------------------------------------------------- */
+.programme-block-pro h2 {
+  font-size: 1.55rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: var(--onu-blue-dark);
+}
+
+.programme-block-pro p {
+  line-height: 1.65;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.programme-block-pro ul {
+  margin-left: 20px;
+  line-height: 1.65;
+  font-size: 1rem;
+  color: #444;
+}
+
+/* -----------------------------------------------------------
+   FOOTNOTE
+----------------------------------------------------------- */
+.footnote {
+  margin-top: 45px;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 0.9rem;
+  opacity: 0.75;
+  font-style: italic;
+  color: #555;
+  text-align: center;
+  line-height: 1.55;
+}
+
+/* -----------------------------------------------------------
+   RESPONSIVE
+----------------------------------------------------------- */
+@media (max-width: 768px) {
+  .programme-block-pro { flex-direction: column; }
+  .programme-icon { margin: auto; }
+  .page-header-programmes h1 { font-size: 2.1rem; }
+}
+
+</style>
+
+
+<!-- ==========================================================
+     CONTENU PROGRAMMES — P4C SOCIAL RESEARCH (BLEU ONU)
+============================================================== -->
+
+<!-- HEADER -->
+<section class="page-header-programmes">
+  <h1>Programmes de P4C – People For Change</h1>
+  <p>
+    Des interventions fondées sur la recherche sociale, l’analyse territoriale et l’innovation,
+    conçues pour accompagner les familles, renforcer les communautés et soutenir des stratégies
+    durables adaptées aux réalités locales.
+  </p>
+</section>
+
+
+<!-- LISTE DES PROGRAMMES -->
+<section class="programmes-container">
+
+  <!-- AXE 1 -->
+  <article class="programme-block-pro">
+    <div class="programme-icon">🧠</div>
+    <div>
+      <h2>Analyse sociale, capital humain & trajectoires de vie</h2>
+      <p>
+        Études qualitatives et quantitatives sur les déterminants sociaux de la pauvreté,
+        les dynamiques familiales, les parcours éducatifs et les leviers d’autonomisation.
+      </p>
+      <ul>
+        <li>diagnostics sociaux & enquêtes qualitatives ;</li>
+        <li>analyse des trajectoires éducatives et obstacles à l’apprentissage ;</li>
+        <li>études sur les effets des chocs climatiques, économiques et sociaux ;</li>
+        <li>production de données pour une prise de décision fondée sur l’évidence.</li>
+      </ul>
+    </div>
+  </article>
+
+
+  <!-- AXE 2 -->
+  <article class="programme-block-pro">
+    <div class="programme-icon">🌍</div>
+    <div>
+      <h2>Territoires, environnement & conservation sociale</h2>
+      <p>
+        Approches socio-écologiques intégrant agriculture, forêt, biodiversité et climat pour
+        soutenir des modèles territoriaux durables et résilients.
+      </p>
+      <ul>
+        <li>analyse socio-écologique & cartographie participative ;</li>
+        <li>gouvernance des terres & dynamiques forestières ;</li>
+        <li>agriculture familiale & résilience environnementale ;</li>
+        <li>modèles intégrés climat – agriculture – moyens d’existence.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- AXE 3 -->
+  <article class="programme-block-pro">
+    <div class="programme-icon">🤝</div>
+    <div>
+      <h2>Dynamique communautaire, inclusion & co-construction</h2>
+      <p>
+        Renforcement des capacités locales, participation citoyenne, leadership communautaire
+        et valorisation des savoirs d’expérience.
+      </p>
+      <ul>
+        <li>leadership local & mobilisation citoyenne ;</li>
+        <li>mécanismes d’entraide & solidarités locales ;</li>
+        <li>co-construction de solutions adaptées aux enjeux sociaux ;</li>
+        <li>diagnostics sociaux participatifs.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- AXE 4 -->
+  <article class="programme-block-pro">
+    <div class="programme-icon">🌿</div>
+    <div>
+      <h2>Modèles territoriaux Land Sharing & Land Sparing</h2>
+      <p>
+        Programme intégrant conservation, résilience climatique et moyens d’existence à travers des
+        approches agroécologiques (« sharing ») et de protection des habitats naturels (« sparing »).
+      </p>
+      <p>
+        Une approche basée sur les résultats, visant à réduire la déforestation, améliorer la
+        séquestration carbone, maintenir l’agrobiodiversité et renforcer la stabilité socio-économique
+        des ménages.
+      </p>
+      <ul>
+        <li>tests sharing / sparing en zones forêt–agriculture ;</li>
+        <li>mesures carbone, biodiversité & paysages ;</li>
+        <li>analyse des déterminants socio-territoriaux ;</li>
+        <li>modèles reproductibles pour investissements “nature-positive”.</li>
+      </ul>
+    </div>
+  </article>
+
+</section>
+
+<!-- FOOTNOTE -->
+<p class="footnote">
+  *Les programmes de P4C reposent sur une approche intégrée mêlant sciences sociales, 
+  analyse territoriale, participation communautaire et recherche-action, pour accompagner 
+  des trajectoires durables et résilientes.*
+</p>
