@@ -1,365 +1,591 @@
-<% layout('layout') %>
+<!DOCTYPE html>
+<html lang="fr">
 
-<!-- ==========================================================
-     CSS SPÉCIFIQUE À LA PAGE INDEX — THÈME BLEU NATIONS UNIES
-============================================================== -->
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>People For Change</title>
+
 <style>
 
-/* -----------------------------------------------------------
-   PALETTE ONU / MULTILATÉRALE
------------------------------------------------------------ */
-:root {
-  --onu-blue: #0057a8;
-  --onu-blue-light: #0b78d1;
-  --onu-blue-dark: #003d73;
+/* GLOBAL */
 
-  --dark-text: #1e1e1e;
-  --soft-grey: #f5f7fb;
-
-  --radius: 22px;
-  --shadow: 0 12px 28px rgba(0,0,0,0.12);
-}
-
-/* -----------------------------------------------------------
-   FIX ESPACEMENT ENTRE MAIN ET FOOTER
------------------------------------------------------------ */
-.page-content {
-  padding-bottom: 140px;
-}
-
-/* -----------------------------------------------------------
-   HERO ONU — HEADER INSTITUTIONNEL
------------------------------------------------------------ */
-.hero-landing-home {
-  position: relative;
-  height: 430px;
-  background: url('/images/hero-bg.jpg') center/cover no-repeat;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(0,87,168,0.78), rgba(0,61,115,0.78));
-  backdrop-filter: blur(4px);
-}
-
-.hero-content-home {
-  position: relative;
-  color: #fff;
-  max-width: 820px;
-  text-align: center;
-  padding: 20px;
-}
-
-.hero-content-home h1 {
-  font-size: 2.9rem;
-  font-weight: 700;
-  margin-bottom: 15px;
-}
-
-.hero-content-home p {
-  font-size: 1.15rem;
-  line-height: 1.7;
-  opacity: 0.95;
-  margin-bottom: 25px;
-}
-
-.hero-btn {
-  background: #0b78d1;
-  padding: 12px 30px;
-  border-radius: 999px;
-  color: white;
-  font-weight: 600;
-  text-decoration: none;
-  transition: 0.25s ease;
-  box-shadow: 0 8px 22px rgba(0,0,0,0.15);
-}
-
-.hero-btn:hover {
-  background: #0d8bf5;
-  transform: translateY(-3px);
-}
-
-/* -----------------------------------------------------------
-   SECTIONS
------------------------------------------------------------ */
-.section-title {
-  color: var(--onu-blue-dark);
-  font-size: 2rem;
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 18px;
-}
-
-.section-text,
-.section-intro {
-  max-width: 900px;
-  margin: 0 auto 25px;
-  font-size: 1.08rem;
-  line-height: 1.7;
-  color: #333;
-  text-align: center;
-}
-
-/* -----------------------------------------------------------
-   DOMAINES ONU — CARTES PREMIUM
------------------------------------------------------------ */
-.domains-3-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
-  gap: 32px;
-  margin-top: 35px;
-  justify-items: center;
-}
-
-.domain-card-3 {
-  background: white;
-  padding: 22px 26px;
-  border-radius: var(--radius);
-  max-width: 380px;
-  box-shadow: var(--shadow);
-  border: 1px solid rgba(0,0,0,0.05);
-  transition: 0.25s ease;
-}
-
-.domain-card-3:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 36px rgba(0,0,0,0.11);
-}
-
-.domain-icon-3 {
-  font-size: 2rem;
-  margin-bottom: 15px;
-}
-
-.domain-card-3 h3 {
-  color: var(--onu-blue-dark);
-  font-size: 1.18rem;
-  margin-bottom: 10px;
-  font-weight: 700;
-}
-
-.domain-card-3 p {
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: #444;
-}
-
-/* -----------------------------------------------------------
-   SECTION VISION — BLEU ONU
------------------------------------------------------------ */
-.vision-section {
-  background: linear-gradient(135deg, var(--onu-blue), var(--onu-blue-dark));
-  padding: 70px 8%;
-  color: white;
-  text-align: center;
-  margin-top: 60px;
-}
-
-.vision-content h2 {
-  font-size: 2.2rem;
-  margin-bottom: 18px;
-}
-
-.vision-content p {
-  max-width: 900px;
-  margin: auto;
-  font-size: 1.15rem;
-  line-height: 1.75;
-  opacity: 0.95;
+body{
+margin:0;
+font-family:Arial, sans-serif;
+color:white;
+background:#0b2c4d;
+overflow-x:hidden;
 }
 
 
-/* -----------------------------------------------------------
-   FOOTER ONU — STYLE INSTITUTIONNEL
------------------------------------------------------------ */
-.footer {
-  background: #f0f4fa;
-  padding: 60px 8% 30px;
-  margin-top: 70px;
-  border-top: 1px solid rgba(0,0,0,0.08);
+/* BACKGROUND IMAGE */
+
+.bg{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+linear-gradient(rgba(60,140,200,.45), rgba(40,120,180,.6)),
+url("/images/UNI912368.jpg");
+
+background-size:cover;
+background-position:center;
+
+z-index:-3;
+
 }
 
-.footer-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
-  gap: 40px;
-  margin-bottom: 25px;
+
+/* WAVES */
+
+.wave{
+
+position:fixed;
+bottom:0;
+left:0;
+width:200%;
+height:200px;
+background:rgba(255,255,255,.15);
+border-radius:50%;
+filter:blur(60px);
+
+animation:waveMove 12s linear infinite;
+
+z-index:-2;
+
 }
 
-.footer-col h4 {
-  color: var(--onu-blue-dark);
-  font-size: 1.22rem;
-  font-weight: 700;
-  margin-bottom: 12px;
+.wave2{
+
+animation-duration:18s;
+opacity:.6;
+
 }
 
-.footer-col p {
-  color: #444;
-  line-height: 1.65;
-  font-size: 0.95rem;
+@keyframes waveMove{
+
+0%{
+transform:translateX(0);
 }
 
-.footer-col ul {
-  list-style: none;
-  padding: 0;
+100%{
+transform:translateX(-50%);
 }
 
-.footer-col ul li {
-  margin-bottom: 8px;
 }
 
-.footer-col ul li a {
-  color: #333;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: 0.25s ease;
+
+/* HEADER */
+
+header{
+
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.25);
+backdrop-filter:blur(10px);
+
 }
 
-.footer-col ul li a:hover {
-  color: var(--onu-blue);
-  text-decoration: underline;
+header h2{
+margin:0;
+color:#7fd3ff;
 }
 
-.footer-bottom {
-  text-align: center;
-  padding-top: 15px;
-  font-size: 0.9rem;
-  color: #555;
-  border-top: 1px solid rgba(0,0,0,0.1);
+nav a{
+
+margin-left:20px;
+text-decoration:none;
+color:#d8edff;
+font-weight:bold;
+
+}
+
+nav a:hover{
+
+color:white;
+
+}
+
+
+/* HERO */
+
+.hero{
+
+padding:120px 40px;
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:3.2rem;
+color:#8bd6ff;
+margin-bottom:20px;
+
+}
+
+.hero p{
+
+max-width:800px;
+margin:auto;
+font-size:1.1rem;
+color:#e8f6ff;
+
+}
+
+
+/* SECTION */
+
+.section{
+
+padding:80px 40px;
+max-width:1100px;
+margin:auto;
+
+}
+
+.section h2{
+
+text-align:center;
+margin-bottom:20px;
+color:#9ad9ff;
+
+}
+
+.section p{
+
+text-align:center;
+color:#e6f4ff;
+max-width:850px;
+margin:auto;
+
+}
+
+
+/* GRID */
+
+.grid{
+
+margin-top:50px;
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+
+}
+
+
+/* GLASS CARDS */
+
+.card{
+
+background:rgba(255,255,255,.15);
+border:1px solid rgba(255,255,255,.25);
+padding:25px;
+border-radius:14px;
+
+backdrop-filter:blur(12px);
+
+transition:.4s;
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+.card.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+.card:hover{
+
+transform:translateY(-6px) scale(1.03);
+
+}
+
+.card h3{
+
+margin-top:0;
+
+}
+
+.card p{
+
+color:#f2fbff;
+
+}
+
+
+/* AXES */
+
+.axes{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:40px;
+
+}
+
+.axis{
+
+background:rgba(255,255,255,.15);
+padding:25px;
+border-radius:14px;
+
+border:1px solid rgba(255,255,255,.25);
+
+backdrop-filter:blur(12px);
+
+opacity:0;
+transform:translateY(40px);
+
+transition:.4s;
+
+}
+
+.axis.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+.axis h3{
+
+color:#b6e7ff;
+
+}
+
+.axis ul{
+
+color:#f0fbff;
+
+}
+
+
+/* CONTACT */
+
+.contact{
+
+padding:80px 40px;
+text-align:center;
+
+}
+
+.contact p{
+
+font-size:1.05rem;
+color:#e7f7ff;
+
+}
+
+
+/* FOOTER */
+
+footer{
+
+text-align:center;
+padding:30px;
+color:#b9d7f0;
+
 }
 
 </style>
 
+</head>
 
 
-<!-- ==========================================================
-     CONTENU HTML — INDEX P4C SOCIAL RESEARCH (BLEU ONU)
-============================================================== -->
+<body>
 
-<!-- HERO -->
-<section class="hero-landing-home">
-  <div class="hero-gradient"></div>
 
-  <div class="hero-content-home">
-    <h1>P4C – People For Change</h1>
-    <p>
-      Comprendre les vulnérabilités humaines, analyser les dynamiques sociales et territoriales
-      et co-construire des solutions équitables et durables avec les communautés.
-    </p>
-    <a href="/about" class="hero-btn">Découvrir P4C</a>
-  </div>
+<div class="bg"></div>
+
+<div class="wave"></div>
+<div class="wave wave2"></div>
+
+
+
+<header>
+
+<h2>People For Change</h2>
+
+<nav>
+
+<a href="#about">Approche</a>
+<a href="#axes">Axes</a>
+<a href="#programs">Programmes</a>
+<a href="#contact">Coordonnées</a>
+
+</nav>
+
+</header>
+
+
+
+<section class="hero">
+
+<h1>People For Change</h1>
+
+<p>
+
+People For Change est une organisation engagée pour la justice sociale,
+l’innovation agricole et la transformation durable des territoires.
+
+Nous développons des solutions combinant recherche sociale,
+technologie et action communautaire afin de renforcer les
+capacités des populations et soutenir des politiques publiques inclusives.
+
+</p>
+
 </section>
 
 
-<!-- MISSION -->
-<section class="section">
-  <h2 class="section-title">Notre mission</h2>
 
-  <p class="section-text">
-    P4C accompagne les personnes et les communautés exposées à des vulnérabilités complexes
-    en mobilisant la recherche-action, l’analyse sociale, l’écoute des vécus et la participation
-    citoyenne. Nous travaillons à comprendre les facteurs structurels de la pauvreté, à renforcer
-    le pouvoir d’agir des ménages et à appuyer les initiatives locales pour des trajectoires
-    inclusives, dignes et résilientes.
-  </p>
+<section class="section" id="about">
+
+<h2>Notre approche</h2>
+
+<p>
+
+Notre organisation agit à l’intersection de la recherche sociale,
+de l’innovation et de l’action territoriale afin de produire
+des solutions concrètes face aux défis du développement.
+
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Justice sociale</h3>
+
+<p>
+
+Promouvoir des sociétés plus équitables et renforcer la participation
+des communautés dans les processus de développement.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Recherche sociale</h3>
+
+<p>
+
+Produire des analyses et des études pour mieux comprendre
+les dynamiques de pauvreté et les transformations sociales.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Innovation opérationnelle</h3>
+
+<p>
+
+Développer des outils et méthodes innovants pour améliorer
+l’efficacité des programmes de développement.
+
+</p>
+
+</div>
+
+</div>
+
 </section>
 
 
-<!-- DOMAINES D’ACTION -->
-<section class="section">
-  <h2 class="section-title">Nos domaines d’action</h2>
 
-  <p class="section-intro">
-    Trois axes scientifiques structurent notre action, croisant sciences sociales,
-    écologie humaine, analyse territoriale et dynamiques communautaires.
-  </p>
+<section class="section" id="axes">
 
-  <div class="domains-3-grid">
+<h2>Axes stratégiques</h2>
 
-    <div class="domain-card-3 domain-animated">
-      <div class="domain-icon-3">🧠</div>
-      <h3>Capital humain & vulnérabilités sociales</h3>
-      <p>
-        Analyse des déterminants sociaux, économiques et familiaux influençant les trajectoires
-        de vie : apprentissages, santé, mobilité et inégalités. Approches multi-méthodes mobilisant
-        ethnographie, sociologie et analyse qualitative.
-      </p>
-    </div>
+<div class="axes">
 
-    <div class="domain-card-3 domain-animated">
-      <div class="domain-icon-3">🌿</div>
-      <h3>Territoires, environnement & conservation sociale</h3>
-      <p>
-        Étude des relations entre ménages, ressources naturelles, agriculture familiale et climat.
-        Analyse des dynamiques forestières, des usages des terres et des stratégies de résilience
-        des communautés rurales.
-      </p>
-    </div>
+<div class="axis">
 
-    <div class="domain-card-3 domain-animated">
-      <div class="domain-icon-3">🤝</div>
-      <h3>Dynamique communautaire & co-construction sociale</h3>
-      <p>
-        Analyse des organisations locales, des mécanismes d’entraide, des solidarités et de la
-        participation citoyenne. Valorisation des savoirs d’expérience et co-construction
-        d’initiatives collectives.
-      </p>
-    </div>
+<h3>Agroécologie & Résilience des systèmes productifs</h3>
 
-  </div>
+<ul>
+
+<li>Gestion intégrée Sol-eau- plantes</li>
+<li>Gestion des risques climatiques</li>
+<li>Intensification durable: agroécologie, diversification, pratiques intelligentes</li>
+
+</ul>
+
+</div>
+
+
+<div class="axis">
+
+<h3>Technologie pour la décision & Innovation agricole</h3>
+
+<ul>
+
+<li>Information agro-climatique</li>
+<li>Plateformes numériques pour les agriculteurs</li>
+<li>Outils d'aide à la décision</li>
+
+</ul>
+
+</div>
+
+
+<div class="axis">
+
+<h3>Recherche sociale</h3>
+
+<ul>
+
+<li>Analyse des dynamiques de pauvreté</li>
+<li>Études sur les politiques publiques</li>
+<li>Évaluation des programmes sociaux</li>
+
+</ul>
+
+</div>
+
+</div>
+
 </section>
 
 
-<!-- VISION -->
-<section class="vision-section">
-  <div class="vision-content">
-    <h2>Notre vision</h2>
-    <p>
-      Une société où chaque personne — y compris dans les territoires les plus isolés ou marginalisés —
-      peut exercer pleinement ses droits, être reconnue dans sa dignité, faire entendre sa voix
-      et contribuer à la vie collective. Une société fondée sur la justice sociale, la solidarité,
-      l’inclusion et la reconnaissance des savoirs issus de l’expérience.
-    </p>
-  </div>
+
+<section class="section" id="programs">
+
+<h2>Programmes</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Résilience territoriale</h3>
+
+<p>
+
+Appui aux communautés pour renforcer les capacités locales
+face aux défis climatiques et économiques.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Innovation sociale</h3>
+
+<p>
+
+Conception de solutions innovantes pour améliorer les
+services et programmes de développement.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Études et évaluations</h3>
+
+<p>
+
+Production d’analyses et d’évaluations pour soutenir
+la prise de décision des institutions publiques.
+
+</p>
+
+</div>
+
+</div>
+
 </section>
 
 
-<!-- FOOTER ONU -->
-<footer class="footer">
-  <div class="footer-container">
 
-    <div class="footer-col">
-      <h4>P4C – Social Research</h4>
-      <p>
-        Organisation dédiée à la recherche sociale, à l’analyse territoriale,
-        à l’innovation communautaire et à la co-construction de solutions durables.
-      </p>
-    </div>
+<section class="contact" id="contact">
 
-    <div class="footer-col">
-      <h4>Navigation</h4>
-      <ul>
-        <li><a href="/">Accueil</a></li>
-        <li><a href="/about">À propos</a></li>
-        <li><a href="/programmes">Programmes</a></li>
-        <li><a href="/contact">Contact</a></li>
-      </ul>
-    </div>
+<h2>Coordonnées</h2>
 
-    <div class="footer-col">
-      <h4>Nous contacter</h4>
-      <p>Email : <strong>contact@p4c-socialresearch.org</strong></p>
-      <p>Siège : Madagascar</p>
-      <p>Site web : www.p4c-socialresearch.org</p>
-    </div>
+<p>
 
-  </div>
+Email<br>
+contact@p4c-socialresearch.org
+ongpeopleforchange@gmail.com
 
-  <div class="footer-bottom">
-    © 2025 P4C – Social Research · Tous droits réservés
-  </div>
+</p>
+
+<p>
+
+Adresse<br>
+Antananarivo – Madagascar
+
+</p>
+
+
+</section>
+
+
+
+<footer>
+
+People For Change — Innovation sociale • Agriculture • Recherche
+
 </footer>
+
+
+
+<script>
+
+/* SCROLL ANIMATION */
+
+const elements = document.querySelectorAll('.card, .axis');
+
+function showOnScroll(){
+
+const trigger = window.innerHeight * 0.85;
+
+elements.forEach(el => {
+
+const top = el.getBoundingClientRect().top;
+
+if(top < trigger){
+
+el.classList.add('show');
+
+}
+
+});
+
+}
+
+window.addEventListener('scroll', showOnScroll);
+
+showOnScroll();
+
+</script>
+
+
+</body>
+</html>
